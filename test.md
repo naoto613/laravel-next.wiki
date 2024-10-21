@@ -1,1 +1,3 @@
-href="http://line.naver.jp/R/msg/text/?%E3%80%90%E3%83%8A%E3%83%BC%E3%82%B9%E5%B0%82%E7%A7%91%20%E8%BB%A2%E8%81%B7%E3%80%91%E3%81%AE%E3%81%94%E7%B4%B9%E4%BB%8B%E3%82%92%E5%8F%97%E3%81%91%E3%81%9F%E6%96%B9%E3%81%AB%E3%81%8A%E9%80%81%E3%82%8A%E3%81%97%E3%81%A6%E3%81%84%E3%81%BE%E3%81%99%E3%80%82%0A%E3%81%BE%E3%81%9A%E3%81%AF%E6%83%85%E5%A0%B1%E5%8F%8E%E9%9B%86%E3%81%8B%E3%82%89%E3%80%81%E3%81%A8%E3%81%84%E3%81%86%E6%96%B9%E3%82%82%E3%81%8A%E6%B0%97%E8%BB%BD%E3%81%AB%E3%81%94%E7%99%BB%E9%8C%B2%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%EF%BC%81%0Ahttps%3A%2F%2Fdevelopment.nursejinzaibank.com%2Fentry%2FPC_3%2F%3Fsms_id%3D00510000000YTms065ae%26action%3Dsms_id_cc_line_njb"
+【ナース専科 転職】のご紹介を受けた方にお送りしています。
+まずは情報収集から、という方もお気軽にご登録ください！
+https://development.nursejinzaibank.com/entry/PC_3/?sms_id=00510000000YTms065ae&action=sms_id_cc_line_njb
