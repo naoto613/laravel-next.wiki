@@ -29,16 +29,3 @@ $ asdf install
 </details>
 
 * [公式サイト](https://nodejs.org/) からダウンロードしてインストール
-
-ナース専科 転職「お友達紹介キャンペーン」の登録で紹介した方に3,000円分のギフト券をプレゼント！
-（※）当社サービスのご紹介にあたり交通費や軽食など実費相当として
-https://development.nursejinzaibank.com/entry/PC_3/?action=spor_introduce_line_id_thanks&friend_id=a06F6000008H2PkIAKCCDDE&sms_id=0055F000005vpwaABC12345
-お電話でのご登録は0120-515-269　＜平日9:30〜18:30＞
-
-
-累計登録者数100万人以上！
-
-【ナース専科 転職】のご紹介を受けた方は、
-以下のURLからご登録をお願いします。
-http://127.0.0.1/entry/PC_3/?action=spor_introduce_line_id_thanks&friend_id=a06F6000007kd3IIAQABCDE&sms_id=005Ie000000lAagAAAAA
-お電話でのご登録は0120-515-269　＜平日9:30〜18:30＞
