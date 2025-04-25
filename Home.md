@@ -1,31 +1,50 @@
+const fs = require('fs');
+const { execSync } = require('child_process');
+const path = require('path');
 
-Node.js v12.9 以降（LTS 推奨）を下記のいずれかの方法でインストールしてください。
+const lcovPath = path.join(__dirname, 'coverage/lcov.info');
+const lcov = fs.readFileSync(lcovPath, 'utf-8');
 
-- [asdf](https://github.com/asdf-vm/asdf) + [asdf-nodejs](https://github.com/asdf-vm/asdf-nodejs) を使用してインストール<details><summary>インストール方法詳細</summary><pre>
-\$ git clone https://github.com/asdf-vm/asdf.git ~/.asdf --branch v0.8.0
-</pre><pre>
-// bash
-$ echo -e '\n. $HOME/.asdf/asdf.sh' >> ~/.bash_profile
-$ echo -e '\n. $HOME/.asdf/completions/asdf.bash' >> ~/.bash_profile
-$ source ~/.bash_profile
-<br />// zsh
-% echo -e '\n. $HOME/.asdf/asdf.sh' >> ~/.zshrc
-% echo -e '# append completions to fpath' >> ~/.zshrc
-% echo -e 'fpath=(${ASDF_DIR}/completions $fpath)' >> ~/.zshrc
-% echo -e '# initialise completions with ZSH compinit' >> ~/.zshrc
-% echo -e 'autoload -Uz compinit' >> ~/.zshrc
-% echo -e 'compinit' >> ~/.zshrc
-% source ~/.zshrc
-</pre><pre>
-$ brew install coreutils
-$ brew install gpg
-</pre><pre>
-$ asdf plugin-add nodejs https://github.com/asdf-vm/asdf-nodejs.git
-$ bash ~/.asdf/plugins/nodejs/bin/import-release-team-keyring
-</pre><pre>
-// .tool-versionsに記載されたバージョンをインストール
-$ asdf install
-</pre>
-</details>
+// 1. git diff で変更された TypeScript ファイル一覧（mainブランチとの比較）
+const changedFiles = execSync('git diff --name-only --diff-filter=AM origin/main')
+  .toString()
+  .split('\n')
+  .filter(file => file.startsWith('src/') && file.endsWith('.ts') && !file.endsWith('.test.ts'));
 
-* [公式サイト](https://nodejs.org/) からダウンロードしてインストール
+console.log('Changed files:', changedFiles);
+
+let failed = false;
+
+// 2. lcov をパースして各ファイルの coverage を調べる
+lcov.split('end_of_record').forEach(block => {
+  const lines = block.trim().split('\n');
+  const fileLine = lines.find(line => line.startsWith('SF:'));
+  if (!fileLine) return;
+
+  const filePath = fileLine.replace('SF:', '').trim();
+  const relativePath = path.relative(__dirname, filePath).replace(/\\/g, '/');
+
+  // 対象の変更ファイルだけをチェック
+  if (changedFiles.some(changed => relativePath.endsWith(changed))) {
+    const summaryLine = lines.find(line => line.startsWith('LF:'));
+    const hitLine = lines.find(line => line.startsWith('LH:'));
+    if (!summaryLine || !hitLine) return;
+
+    const total = parseInt(summaryLine.split(':')[1], 10);
+    const hit = parseInt(hitLine.split(':')[1], 10);
+    const percent = (hit / total) * 100;
+
+    console.log(`Coverage for ${relativePath}: ${percent.toFixed(2)}%`);
+
+    if (percent < 90) {
+      console.error(`❌ ${relativePath} has less than 90% coverage`);
+      failed = true;
+    }
+  }
+});
+
+if (failed) {
+  process.exit(1);
+} else {
+  console.log('✅ All changed files have at least 90% coverage');
+}
